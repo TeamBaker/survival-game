@@ -113,7 +113,7 @@ const GFX_OPTS = {
 };
 const gfx = {
   shadowFilter: isTouchDevice ? 'pcf4' : 'full',
-  adaptiveScale: isTouchDevice,
+  adaptiveScale: true,
   shadowMapSize: 2048,
   debrisLambert: isTouchDevice,
   blobShadow: isTouchDevice,

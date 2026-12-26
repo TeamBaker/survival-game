@@ -10,3 +10,8 @@ build/
 node_modules/
 .DS_Store
 .game-profile/
+
+# Desktop app (Electron)
+desktop/node_modules/
+desktop/dist/
+desktop/out/

@@ -1,5 +1,29 @@
 # Survival game
 
+## Desktop app (no browser)
+
+A real window of its own - no Chrome, no browser profile, hardware
+acceleration on. Full multi-threaded physics (it serves the game from an
+`app://` origin with the same isolation headers as `server.py`).
+
+Run from source (needs Node.js):
+
+    cd desktop
+    npm install
+    npm start
+
+F11 (or View > Toggle Fullscreen) toggles fullscreen. Esc stays the game's.
+
+Build the Windows app (works from Linux, no wine needed):
+
+    cd desktop && npm run dist-win
+
+That writes `desktop/dist/SurvivalGame-win-x64.zip`. Unzip it anywhere and
+double-click `Survival Game.exe`. Saves live in the app's own data folder.
+
+The hosted web link and the `play.sh` / `play.bat` browser way below are
+unchanged.
+
 ## Play it locally
 
 Clone the repo, then:

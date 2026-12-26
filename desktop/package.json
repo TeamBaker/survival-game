@@ -1,0 +1,25 @@
+{
+  "name": "survival-game-desktop",
+  "productName": "Survival Game",
+  "version": "1.0.0",
+  "description": "Survival Game as a native desktop app (Electron wrapper around ../web)",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist-win": "electron-builder --win zip --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.teambaker.survivalgame",
+    "productName": "Survival Game",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "package.json"],
+    "extraResources": [{ "from": "../web", "to": "web" }],
+    "win": { "target": [{ "target": "zip", "arch": ["x64"] }], "signAndEditExecutable": false },
+    "artifactName": "SurvivalGame-win-x64.${ext}"
+  }
+}

@@ -1,0 +1,24 @@
+# Survival game
+
+## Play it locally
+
+Clone the repo, then:
+
+- Mac / Linux: `./play.sh`
+- Windows: double-click `play.bat`
+
+Your browser opens at http://localhost:8081. Closing the server (terminal on
+Mac/Linux, the minimized "Survival Game" window on Windows) stops the game.
+
+Needs Python 3 (or Node.js). Nothing else to install. For a different port:
+
+    PORT=9090 python3 server.py
+
+On Windows, run `set PORT=9090` first, then `py -3 server.py`.
+
+Playing on the same computer (localhost) gets the full multi-threaded physics.
+Opening the page from a different device on your home network
+(http://<your-ip>:8081) works, but the browser limits it to one-thread physics.
+The hosted web link is unchanged, so phone testing works as before.
+
+`launch.sh` is gone - it pointed at a different project. Use `play.sh` / `play.bat`.

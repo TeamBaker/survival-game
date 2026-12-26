@@ -83,9 +83,10 @@ class CustomHandler(SimpleHTTPRequestHandler):
             self.send_header('ETag', self._etag)
         super().end_headers()
 
-# Set the directory path to serve
-os.chdir("/home/imebored/survival-game/web") # Make sure this points to your game's web directory
+# Serve the web dir next to this script, so a clone works from any path on any machine
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "web"))
 
-httpd = ThreadingHTTPServer(('0.0.0.0', 8081), CustomHandler)
-print("Serving on port 8081...")
+PORT = int(os.environ.get("PORT") or 8081)
+httpd = ThreadingHTTPServer(('0.0.0.0', PORT), CustomHandler)
+print("Serving on port %d..." % PORT)
 httpd.serve_forever()

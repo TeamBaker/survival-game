@@ -3,7 +3,28 @@
 cd "$(dirname "$0")" || exit 1
 URL=http://localhost:8081
 
-opener() { open "$URL" 2>/dev/null || xdg-open "$URL" 2>/dev/null; }
+# Why a dedicated profile: a fresh --user-data-dir has factory defaults, so
+# whatever setting in the everyday browser turned the GPU off never applies,
+# and --ignore-gpu-blocklist forces GPU rendering on.
+opener() {
+  local b
+  for c in "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+           "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge" \
+           "/Applications/Chromium.app/Contents/MacOS/Chromium"; do
+    [ -x "$c" ] && { b=$c; break; }
+  done
+  if [ -z "$b" ]; then
+    for c in google-chrome google-chrome-stable chromium chromium-browser microsoft-edge; do
+      command -v "$c" >/dev/null 2>&1 && { b=$c; break; }
+    done
+  fi
+  if [ -n "$b" ]; then
+    "$b" --no-first-run --no-default-browser-check --user-data-dir="$PWD/.game-profile" --ignore-gpu-blocklist "$URL" >/dev/null 2>&1 &
+    disown
+  else
+    open "$URL" 2>/dev/null || xdg-open "$URL" 2>/dev/null
+  fi
+}
 up() { curl -s -o /dev/null --max-time 1 "$URL/" 2>/dev/null; }
 
 # Already running (e.g. started earlier): just open it.

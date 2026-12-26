@@ -7,8 +7,16 @@ Clone the repo, then:
 - Mac / Linux: `./play.sh`
 - Windows: double-click `play.bat`
 
-Your browser opens at http://localhost:8081. Closing the server (terminal on
-Mac/Linux, the minimized "Survival Game" window on Windows) stops the game.
+The launcher opens the game in its own browser window, pre-set to use your
+graphics card and completely separate from your everyday browser profile - your
+normal browser and its settings are never touched. It is at
+http://localhost:8081.
+
+If it is STILL slow in that window, tell me - that points at the machine's
+graphics driver itself, which is a different fix.
+
+Closing the server (terminal on Mac/Linux, the minimized "Survival Game"
+window on Windows) stops the game.
 
 Needs Python 3 (or Node.js). Nothing else to install. For a different port:
 
